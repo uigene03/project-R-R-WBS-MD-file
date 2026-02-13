@@ -1,0 +1,37 @@
+version: 1
+checks:
+  - cc_id: CC-001
+    scope: common
+    check_item: common_required_column_exists
+    metric_name: exists_flag
+    expected: 1
+  - cc_id: CC-002
+    scope: source
+    check_item: source_required_identifier_exists
+    metric_name: exists_flag
+    expected: 1
+  - cc_id: CC-003
+    scope: common
+    check_item: null_not_allowed
+    metric_name: null_cnt
+    expected: 0
+  - cc_id: CC-004
+    scope: source
+    check_item: source_duplicate_key_groups
+    metric_name: dup_groups
+    expected: 0
+  - cc_id: CC-005
+    scope: source
+    check_item: source_date_parse_failures
+    metric_name: fail_cnt
+    expected: 0
+  - cc_id: CC-006
+    scope: source
+    check_item: source_amount_parse_failures
+    metric_name: fail_cnt
+    expected: 0
+  - cc_id: CC-007
+    scope: common
+    check_item: ssot_common_column_exists
+    metric_name: exists_flag
+    expected: 1

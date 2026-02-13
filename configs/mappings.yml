@@ -1,0 +1,38 @@
+version: 1
+
+defaults:
+  offset_account_code: "9999"
+  offset_account_name: "Unclassified Offset"
+
+account_rules:
+  - rule_name: rent_expense
+    priority: 10
+    when_field: memo
+    operator: contains
+    match_value: 임대
+    account_code: "6100"
+    account_name: Rent Expense
+
+  - rule_name: payroll_expense
+    priority: 20
+    when_field: memo
+    operator: contains
+    match_value: 급여
+    account_code: "6200"
+    account_name: Payroll Expense
+
+  - rule_name: tax_expense
+    priority: 30
+    when_field: memo
+    operator: contains
+    match_value: 세금
+    account_code: "6300"
+    account_name: Tax Expense
+
+  - rule_name: vendor_payment
+    priority: 40
+    when_field: counterparty
+    operator: contains
+    match_value: 주식회사
+    account_code: "6400"
+    account_name: Vendor Payment

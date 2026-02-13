@@ -1,0 +1,47 @@
+version: 1
+
+sources:
+  T01_sample_csv:
+    description: Sample source for smoke tests
+    file_glob: sample_*.csv
+    file_type: csv
+    sheet_names: []
+    header_row: 1
+    start_col: A
+    end_col: Z
+    parse_candidates:
+      date: [tx_date, 거래일자, 일자]
+      amount: [amount, 금액, 입금액, 출금액]
+      counterparty: [counterparty, 거래처, 상대처]
+      account: [account, 계정과목, 계정코드]
+      memo: [memo, 적요, 내용]
+
+  S07_우리은행_거래내역조회_xlsx:
+    description: Woori bank account transactions
+    file_glob: "우리은행 거래내역조회_*.xlsx"
+    file_type: xlsx
+    sheet_names: []
+    header_row: 4
+    start_col: A
+    end_col: J
+    parse_candidates:
+      date: [거래일시, 거래일자]
+      amount: [거래금액, 입금액, 출금액]
+      counterparty: [의뢰인/수취인, 거래처]
+      account: [계좌번호]
+      memo: [적요, 거래내용]
+
+  S09_계정별원장_xls:
+    description: Ledger by account
+    file_glob: "계정별원장_*.xls"
+    file_type: xls
+    sheet_names: []
+    header_row: 4
+    start_col: A
+    end_col: G
+    parse_candidates:
+      date: [일자, 거래일자]
+      amount: [차변, 대변, 금액]
+      counterparty: [거래처]
+      account: [계정과목, 계정코드]
+      memo: [적요]

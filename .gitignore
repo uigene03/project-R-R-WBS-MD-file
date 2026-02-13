@@ -1,0 +1,17 @@
+# Runtime data
+data/source/*
+!data/source/.gitkeep
+data/archive/*
+!data/archive/.gitkeep
+
+# Python
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+.DS_Store
+
+# Outputs
+out/
+outputs/
+logs/

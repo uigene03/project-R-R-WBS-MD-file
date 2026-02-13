@@ -1,0 +1,34 @@
+# Ultra-Lean v2 project settings
+
+db:
+  dsn_env: DATABASE_URL
+
+ledger:
+  source_schema: raw
+  source_table: records
+  source_id: S09_계정별원장_xls
+  source_mode: payload_jsonb
+  source_pk: id
+  normalized_schema: raw
+  normalized_table: ledger_normalized_stage
+
+paths:
+  evidence_dir: outputs/evidence
+  report_dir: outputs/reports
+
+business_semantics:
+  scope:
+    dataset:
+      - raw_records
+  required_identifiers:
+    - batch_id
+    - source_id
+    - source_file
+    - sheet_name
+    - row_number
+  duplicate_policy:
+    - forbid
+  date_policy:
+    - use_parsing_failed_date_flag
+  amount_policy:
+    - strict_numeric_when_present

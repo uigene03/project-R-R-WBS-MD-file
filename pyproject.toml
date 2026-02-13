@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finauto"
+version = "0.2.0"
+description = "Finance automation package with ingest/raw/ssot/report pipelines"
+requires-python = ">=3.11"
+dependencies = [
+  "psycopg",
+  "pandas",
+  "openpyxl",
+  "xlrd",
+  "pyarrow",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,21 @@
+version: "2026.02"
+
+cashflow:
+  cash_like_accounts: ["1000", "1010", "1020"]
+  non_cash_accounts: ["1500", "1600", "1700"]
+  working_capital_accounts: ["1100", "1200", "2100", "2200"]
+
+pool_rules:
+  operating_pool: ["6100", "6200", "6300", "6400"]
+  investing_pool: ["7000", "7100"]
+  financing_pool: ["8000", "8100"]
+
+aggregation:
+  weekly_start: monday
+  monthly_rule: sum_daily
+  quarterly_rule: sum_daily
+  yearly_rule: sum_daily
+  end_of_period_value: ending_net_balance
+
+quality_thresholds:
+  mapping_coverage_min: 0.95

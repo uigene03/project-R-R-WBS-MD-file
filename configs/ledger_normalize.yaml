@@ -1,0 +1,29 @@
+targets:
+  ledger:
+    schema: raw
+    table: records
+    source_id: S09_계정별원장_xls
+    source_mode: payload_jsonb
+    id_column: id
+    columns:
+      party_name: 거래처
+      memo: 적요
+
+canonicalization:
+  trim: true
+  collapse_spaces: true
+  remove_special_chars: false
+
+synonyms:
+  거래처:
+    - from: "(주)모빌리티네트웍스"
+      to: "주식회사 모빌리티네트웍스"
+  적요:
+    - from: "관리비"
+      to: "관리비"
+
+regex_rules: []
+
+output_columns:
+  party_name_norm: "거래처_정규화"
+  memo_norm: "적요_정규화"

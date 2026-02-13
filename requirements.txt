@@ -1,0 +1,6 @@
+pandas
+openpyxl
+xlrd
+pyarrow
+pytest
+psycopg
